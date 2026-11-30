@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -13,6 +14,19 @@ return new class extends Migration
     {
         Schema::create('items', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('category_id')
+                  ->constrained('categories')
+                  ->restrictOnDelete();
+
+            $table->string('item_code', 30)->unique();
+            $table->string('name', 150);
+            $table->text('description')->nullable();
+            $table->string('unit', 30);
+
+            $table->unsignedInteger('stock')->default(0);
+            $table->unsignedInteger('minimum_stock')->default(0);
+
             $table->timestamps();
         });
     }

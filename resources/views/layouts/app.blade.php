@@ -117,17 +117,25 @@
 
                     <div class="menu-label">Transaksi</div>
 
-                    <a href="#" class="nav-link">
+                    <a href="{{ route('transactions.create', ['type' => 'masuk']) }}"
+                       class="nav-link {{ request()->routeIs('transactions.create') && request('type') !== 'keluar' ? 'active' : '' }}">
                         Barang Masuk
                     </a>
 
-                    <a href="#" class="nav-link">
+                    <a href="{{ route('transactions.create', ['type' => 'keluar']) }}"
+                       class="nav-link {{ request()->routeIs('transactions.create') && request('type') === 'keluar' ? 'active' : '' }}">
                         Barang Keluar
+                    </a>
+
+                    <a href="{{ route('transactions.index') }}"
+                       class="nav-link {{ request()->routeIs('transactions.index') || request()->routeIs('transactions.show') ? 'active' : '' }}">
+                        Riwayat Transaksi
                     </a>
 
                     <div class="menu-label">Laporan</div>
 
-                    <a href="#" class="nav-link">
+                    <a href="{{ route('reports.stock') }}"
+                       class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
                         Laporan Inventaris
                     </a>
 

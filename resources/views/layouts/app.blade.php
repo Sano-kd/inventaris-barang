@@ -85,7 +85,19 @@
         <div class="row">
 
             <!-- Sidebar -->
-            <aside class="col-md-3 col-lg-2 sidebar p-3">
+            <aside class="col-12 col-md-3 col-lg-2 sidebar p-3">
+
+            <button class="btn btn-outline-light d-md-none w-100 mb-3"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#sidebarMenu"
+                    aria-expanded="false"
+                    aria-controls="sidebarMenu">
+                <i class="bi bi-list me-2"></i>
+                Menu Navigasi
+            </button>
+
+            <div class="collapse d-md-block" id="sidebarMenu">
 
                 <div class="text-white fw-bold mb-3">
                     MENU UTAMA
@@ -98,22 +110,25 @@
                         Dashboard
                     </a>
 
-                    <div class="menu-label">Master Data</div>
+                    @if (auth()->user()->role === 'admin')
+                        <div class="menu-label">Master Data</div>
 
-                    <a href="{{ route('categories.index') }}"
-                    class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}">
-                        Kategori Barang
-                    </a>
+                        <a href="{{ route('categories.index') }}"
+                           class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}">
+                            Kategori Barang
+                        </a>
 
-                    <a href="{{ route('suppliers.index') }}"
-                    class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
-                        Data Supplier
-                    </a>
+                        <a href="{{ route('suppliers.index') }}"
+                           class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
+                            Data Supplier
+                        </a>
 
-                    <a href="{{ route('items.index') }}"
-                    class="nav-link {{ request()->routeIs('items.*') ? 'active' : '' }}">
-                        Data Barang
-                    </a>
+                        <a href="{{ route('items.index') }}"
+                           class="nav-link {{ request()->routeIs('items.*') ? 'active' : '' }}">
+                            Data Barang
+                        </a>
+                    @endif
+
 
                     <div class="menu-label">Transaksi</div>
 
@@ -140,7 +155,9 @@
                     </a>
 
                 </nav>
-            </aside>
+
+            </div>
+        </aside>
 
             <!-- Konten -->
             <main class="col-md-9 col-lg-10 main-content">

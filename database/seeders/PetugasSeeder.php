@@ -9,11 +9,19 @@ class PetugasSeeder extends Seeder
 {
     public function run(): void
     {
-        User::firstOrCreate(
+        $password = config('demo_accounts.petugas_password');
+
+        if (!is_string($password) || $password === '') {
+            throw new \RuntimeException(
+                'DEMO_PETUGAS_PASSWORD harus diatur di file .env.'
+            );
+        }
+
+        User::updateOrCreate(
             ['email' => 'petugas@inventaris.test'],
             [
                 'name' => 'Petugas Inventaris',
-                'password' => 'Petugas12345!',
+                'password' => $password,
                 'role' => 'petugas',
             ]
         );

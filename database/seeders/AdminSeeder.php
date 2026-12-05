@@ -9,11 +9,19 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::firstOrCreate(
+        $password = config('demo_accounts.admin_password');
+
+        if (!is_string($password) || $password === '') {
+            throw new \RuntimeException(
+                'DEMO_ADMIN_PASSWORD harus diatur di file .env.'
+            );
+        }
+
+        User::updateOrCreate(
             ['email' => 'admin@inventaris.test'],
             [
                 'name' => 'Administrator',
-                'password' => 'Admin12345!',
+                'password' => $password,
                 'role' => 'admin',
             ]
         );

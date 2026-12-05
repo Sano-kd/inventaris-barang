@@ -96,12 +96,30 @@ inventaris_barang
 Sesuaikan konfigurasi database pada file `.env`:
 
 ```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
 DB_DATABASE=inventaris_barang
 DB_USERNAME=root
 DB_PASSWORD=
 ```
 
 Sesuaikan username dan password dengan konfigurasi MySQL lokal.
+
+### Konfigurasi Akun Demo
+
+Isi kedua variabel berikut pada file `.env` dengan password yang kuat dan berbeda untuk masing-masing akun. Pastikan kedua variabel tidak dibiarkan kosong sebelum menjalankan seeder.
+
+```env
+DEMO_ADMIN_PASSWORD=isi_password_admin
+DEMO_PETUGAS_PASSWORD=isi_password_petugas
+```
+
+Aplikasi menyediakan dua akun demo:
+- Admin: `admin@inventaris.test`
+- Petugas: `petugas@inventaris.test`
+
+Password ditentukan secara lokal melalui file `.env` dan tidak disimpan dalam repository GitHub.
 
 ### 6. Generate Application Key
 
